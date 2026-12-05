@@ -1,0 +1,3222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAY'S CELEBRATIONS — Moonlit Memories 💕💕 | Personalised Digital Gift Website</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+
+  <!-- QR Code Generator & Confetti Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-plum-center: #3b0d38;
+      --bg-plum-mid: #1a0b2e;
+      --bg-plum-edge: #120621;
+      --surface-plum: rgba(34, 14, 42, 0.86);
+      --surface-plum-solid: #220E2A;
+      --surface-plum-deep: #14071A;
+      --rose-pink: #FF6B9D;
+      --rose-deep: #FF3D7F;
+      --rose-soft: #FFA3C4;
+      --gold-accent: #FFD700;
+      --text-light: #FFF5F8;
+      --text-muted: #E4C9D7;
+      --border-subtle: rgba(255, 107, 157, 0.28);
+      --glow-rose: 0 0 24px rgba(255, 61, 127, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-plum-edge);
+      background-image: radial-gradient(circle at 50% 25%, #3b0d38 0%, #1a0b2e 52%, #120621 100%);
+      background-attachment: fixed;
+      color: var(--text-light);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-serif-italic {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* Standard Responsive Website Top Navigation Bar */
+    header {
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(18, 6, 33, 0.88);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b0d38, #120621);
+      border: 1.5px solid var(--gold-accent);
+      color: var(--gold-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(255, 215, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 0.96rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .brand-tagline-mini {
+      font-size: 0.62rem;
+      letter-spacing: 2.4px;
+      color: var(--gold-accent);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 107, 157, 0.14);
+      color: var(--text-light);
+      border: 1px solid var(--border-subtle);
+      padding: 0.55rem 1.05rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: rgba(255, 107, 157, 0.28);
+      border-color: var(--rose-pink);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--rose-pink), var(--rose-deep));
+      color: #fff;
+      border: none;
+      padding: 0.58rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--glow-rose);
+      transition: transform 0.15s, filter 0.2s;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .nav-cta:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .saved-count-pill {
+      background: var(--rose-deep);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.1rem 0.48rem;
+      border-radius: 50px;
+      display: none;
+    }
+    .saved-count-pill.show {
+      display: inline-block;
+    }
+
+    /* Main Website Container */
+    main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 5% 3rem;
+    }
+
+    .site-tab {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .site-tab.active {
+      display: block;
+    }
+
+    /* Top Poster Motto Strip */
+    .motto-strip {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .motto-strip span.motto-text {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      font-weight: 700;
+      color: var(--rose-soft);
+      text-transform: uppercase;
+    }
+    .motto-line {
+      width: 68px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-accent), var(--rose-pink));
+      border-radius: 2px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 2.75rem;
+      align-items: start;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.2vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, #FFA3C4 0%, #FF6B9D 55%, #FFD700 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 107, 157, 0.35));
+    }
+
+    .gold-divider {
+      width: 64px;
+      height: 3px;
+      background: var(--gold-accent);
+      border-radius: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      max-width: 500px;
+    }
+
+    .services-header-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(255, 61, 127, 0.32), rgba(59, 13, 56, 0.85));
+      color: #fff;
+      border: 1px solid rgba(255, 107, 157, 0.5);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      padding: 0.42rem 1.25rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    .services-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-accent), transparent);
+    }
+
+    .service-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    /* Clickable Service Cards */
+    .services-list {
+      display: grid;
+      gap: 0.72rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-light);
+      background: var(--surface-plum);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      padding: 0.82rem 1.1rem;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      text-align: left;
+      width: 100%;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .service-item:hover {
+      transform: translateX(5px);
+      border-color: var(--rose-pink);
+      background: rgba(52, 18, 62, 0.95);
+      box-shadow: 0 8px 24px rgba(255, 61, 127, 0.22);
+    }
+
+    .service-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 107, 157, 0.18);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: var(--rose-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .service-arrow {
+      font-size: 0.8rem;
+      color: var(--gold-accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Dual Device Showcase (Overlapping Anniversary Tablet + Birthday Smartphone) */
+    .preview-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      padding-top: 0.5rem;
+    }
+
+    .tablet-mockup {
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(155deg, #2b0c3b 0%, #14061e 100%);
+      border: 5px solid #0e0316;
+      border-radius: 26px;
+      padding: 1.65rem 1.75rem 2.2rem;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 61, 127, 0.2);
+      position: relative;
+      align-self: flex-start;
+    }
+
+    .tablet-ribbon-badge {
+      position: absolute;
+      top: 1.35rem;
+      right: 1.5rem;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 107, 157, 0.22));
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+    }
+
+    .tablet-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.66rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      margin-bottom: 1.1rem;
+    }
+
+    .tablet-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--rose-pink);
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+      padding-right: 3.5rem;
+    }
+
+    .tablet-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      max-width: 215px;
+      margin-bottom: 1.2rem;
+    }
+
+    .tablet-open-btn {
+      background: rgba(255, 107, 157, 0.2);
+      color: var(--text-light);
+      border: 1.5px solid var(--gold-accent);
+      padding: 0.55rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s, transform 0.15s;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .tablet-open-btn:hover {
+      background: var(--rose-deep);
+      transform: translateY(-1px);
+    }
+
+    .phone-frame {
+      width: 280px;
+      max-width: 100%;
+      background: var(--surface-plum-solid);
+      border: 6px solid #0e0316;
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.72), 0 0 35px rgba(255, 61, 127, 0.25);
+      margin-top: -2.6rem;
+      align-self: flex-end;
+      z-index: 2;
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .phone-header {
+      background: linear-gradient(180deg, #2A1034 0%, #190920 100%);
+      color: var(--rose-soft);
+      text-align: center;
+      padding: 1.15rem 1rem 1.75rem;
+      font-size: 0.66rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .gift-emblem {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--rose-pink), var(--rose-deep));
+      border-radius: 14px;
+      margin: 0.6rem auto -2.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #fff;
+      box-shadow: var(--glow-rose);
+    }
+
+    .phone-body {
+      padding: 2.2rem 1.3rem 1.55rem;
+      text-align: center;
+    }
+
+    .phone-body h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--rose-pink);
+      line-height: 1.08;
+      margin-bottom: 0.35rem;
+    }
+
+    .phone-body p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .mock-dots {
+      letter-spacing: 4px;
+      font-size: 1.1rem;
+      color: var(--text-light);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.25rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .mock-label {
+      font-size: 0.6rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Buttons */
+    .btn-gold {
+      background: linear-gradient(135deg, var(--rose-pink) 0%, var(--rose-deep) 100%);
+      color: #fff;
+      border: none;
+      padding: 0.8rem 1.45rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      width: 100%;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      box-shadow: var(--glow-rose);
+      transition: transform 0.15s, filter 0.2s, box-shadow 0.2s;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px rgba(255, 61, 127, 0.65);
+    }
+
+    .btn-send {
+      width: auto;
+      padding: 0.68rem 1.15rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-light);
+      border: 1px solid rgba(255, 107, 157, 0.35);
+      box-shadow: none;
+    }
+    .btn-light:hover {
+      background: rgba(255, 107, 157, 0.24);
+      box-shadow: none;
+    }
+
+    /* GENERATED DIGITAL KEEPSAKE CARD & LINKS */
+    .share-result {
+      display: none;
+      margin-top: 2rem;
+      padding: 2rem 1.5rem;
+      background: var(--surface-plum);
+      backdrop-filter: blur(12px);
+      color: var(--text-light);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 26px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .share-result.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .gift-card-stage {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 1.75rem;
+      align-items: center;
+      margin: 1.5rem 0;
+      text-align: left;
+    }
+
+    .visual-gift-card {
+      background: radial-gradient(circle at 50% 25%, #26102E 0%, #120517 100%);
+      color: var(--text-light);
+      border: 3px solid var(--rose-pink);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 61, 127, 0.25);
+      text-align: center;
+    }
+
+    .vgc-banner {
+      background: rgba(14, 4, 18, 0.85);
+      color: var(--rose-soft);
+      padding: 0.9rem;
+      font-size: 0.66rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid rgba(255, 107, 157, 0.35);
+    }
+
+    .vgc-body {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .vgc-photo {
+      width: 104px;
+      height: 104px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--rose-pink);
+      box-shadow: var(--glow-rose);
+      margin: 0 auto 0.85rem;
+      display: none;
+    }
+
+    .vgc-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.35rem;
+      color: var(--rose-pink);
+      line-height: 1.05;
+      margin-bottom: 0.3rem;
+    }
+
+    .vgc-recipient {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--rose-soft);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.7rem;
+    }
+
+    .vgc-excerpt {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .vgc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-subtle);
+      text-align: left;
+    }
+
+    .vgc-qr-mini {
+      width: 70px;
+      height: 70px;
+      background: #fff;
+      padding: 4px;
+      border-radius: 8px;
+      border: 2px solid var(--rose-pink);
+      flex-shrink: 0;
+    }
+
+    .links-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .heart-qr-wrapper {
+      position: relative;
+      width: 192px;
+      height: 192px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 24px;
+      padding: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), var(--glow-rose);
+      border: 3px solid var(--rose-pink);
+    }
+
+    .heart-badge {
+      position: absolute;
+      background: linear-gradient(135deg, var(--rose-pink), var(--rose-deep));
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      border: 3px solid #fff;
+    }
+
+    .link-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .link-field-group small {
+      color: var(--rose-soft);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .share-link-box {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .share-link-box input {
+      flex: 1;
+      font-size: 0.8rem;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .send-actions {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .send-status {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--rose-soft);
+      min-height: 1.2rem;
+    }
+
+    /* MY SAVED GIFTS TAB */
+    .saved-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .saved-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.35rem;
+      color: var(--rose-pink);
+    }
+
+    .saved-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .saved-card {
+      background: var(--surface-plum);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .saved-card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .saved-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--rose-pink), var(--rose-deep));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      border: 2px solid var(--rose-soft);
+      flex-shrink: 0;
+    }
+
+    .saved-card h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.75rem;
+      color: var(--rose-pink);
+      line-height: 1.1;
+    }
+
+    .saved-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .saved-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 0.5rem 0.85rem;
+      border-radius: 50px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .mini-btn.primary {
+      background: linear-gradient(135deg, var(--rose-pink), var(--rose-deep));
+      color: #fff;
+      border-color: transparent;
+    }
+    .mini-btn.danger {
+      color: #FF8FA3;
+      border-color: rgba(255, 107, 157, 0.35);
+    }
+
+    .empty-state {
+      text-align: center;
+      background: var(--surface-plum);
+      border: 1.5px dashed var(--border-subtle);
+      border-radius: 24px;
+      padding: 3rem 1.5rem;
+    }
+
+    /* SERVICE POP-UP MODAL DIALOGUE BOX */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 2, 11, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal-dialog {
+      background: radial-gradient(circle at 50% 15%, #26102E 0%, #14061A 100%);
+      color: var(--text-light);
+      border: 1.5px solid var(--rose-pink);
+      border-radius: 26px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 61, 127, 0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-light);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      background: var(--rose-deep);
+      color: #fff;
+    }
+
+    .modal-header {
+      margin-bottom: 1.35rem;
+      padding-right: 2.5rem;
+    }
+
+    .modal-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      color: var(--rose-pink);
+      line-height: 1.1;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--rose-soft);
+    }
+
+    input, select, textarea {
+      padding: 0.8rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(14, 4, 18, 0.75);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text-light);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(210, 184, 198, 0.5);
+    }
+
+    select option {
+      background: #1C0B22;
+      color: #FFF5F8;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--rose-pink);
+      box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.18);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    /* Multi-Photo Gallery Picker (Up to 4 Slideshow Photos) */
+    .gallery-picker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(255, 107, 157, 0.4);
+      background: rgba(14, 4, 18, 0.65);
+      cursor: pointer;
+    }
+    .gallery-picker:hover {
+      border-color: var(--rose-pink);
+      background: rgba(255, 107, 157, 0.08);
+    }
+    .gallery-picker-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .gallery-thumbs-grid {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.45rem;
+    }
+    .gallery-thumbs-grid.active {
+      display: flex;
+    }
+    .gallery-thumb-wrap {
+      position: relative;
+      width: 52px;
+      height: 52px;
+    }
+    .gallery-thumb {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--rose-pink);
+    }
+    .thumb-remove-x {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--rose-deep);
+      color: #fff;
+      border: 1.5px solid #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Device Audio Picker & Preview Pill */
+    .audio-preview-pill {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-top: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 14px;
+      background: rgba(255, 107, 157, 0.14);
+      border: 1px solid rgba(255, 107, 157, 0.45);
+    }
+    .audio-preview-pill.active {
+      display: flex;
+    }
+    .audio-pill-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+    .audio-pill-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .audio-pill-size {
+      font-size: 0.7rem;
+      color: var(--rose-soft);
+    }
+    .audio-pill-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+    .audio-mini-play {
+      background: linear-gradient(135deg, var(--rose-pink), var(--rose-deep));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .audio-mini-remove {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(14, 4, 18, 0.75);
+      color: #FF8FA3;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .song-badge-tag {
+      display: inline-block;
+      margin-top: 0.25rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 50px;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      color: var(--gold-accent);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       OCCASION-SPECIFIC OPENING CURTAIN OVERLAY
+       ========================================================================= */
+    #opening-curtain {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #3b0d38 0%, #120621 70%, #090211 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    #opening-curtain.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #opening-curtain[data-theme="birthday"] {
+      background: radial-gradient(circle at center, #461042 0%, #160626 70%, #0a0212 100%);
+    }
+    #opening-curtain[data-theme="anniversary"] {
+      background: radial-gradient(circle at center, #4d0d27 0%, #1d0411 70%, #0d0107 100%);
+    }
+    #opening-curtain[data-theme="love"] {
+      background: radial-gradient(circle at center, #520c2c 0%, #1e0514 70%, #0c0108 100%);
+    }
+    #opening-curtain[data-theme="surprise"] {
+      background: radial-gradient(circle at center, #2d144d 0%, #120628 70%, #070214 100%);
+    }
+    #opening-curtain[data-theme="secret"] {
+      background: radial-gradient(circle at center, #142447 0%, #080e1f 70%, #03060f 100%);
+    }
+    #opening-curtain[data-theme="congrats"] {
+      background: radial-gradient(circle at center, #3d280c 0%, #1a1004 70%, #0a0601 100%);
+    }
+
+    .curtain-icon {
+      font-size: 4.2rem;
+      margin-bottom: 0.75rem;
+      animation: floatPulse 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px rgba(255, 107, 157, 0.65));
+    }
+
+    .curtain-badge {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+
+    #curtain-headline {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 8vw, 4.6rem);
+      color: #ff85b3;
+      text-shadow: 0 4px 25px rgba(255, 105, 180, 0.55);
+      margin-bottom: 0.6rem;
+      line-height: 1.12;
+    }
+
+    #curtain-subtext {
+      font-size: 1.02rem;
+      color: #f3d1e0;
+      max-width: 460px;
+      margin-bottom: 2rem;
+    }
+
+    #curtain-open-btn {
+      background: linear-gradient(45deg, #ff4b8b, #ff85b3);
+      border: none;
+      padding: 16px 38px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 75, 139, 0.55);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #curtain-open-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 36px rgba(255, 75, 139, 0.78);
+    }
+
+    /* Full-Screen Particle Canvas */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* RECIPIENT UNLOCK & REVEAL VIEW */
+    #recipient-view {
+      display: none;
+      min-height: 82vh;
+      align-items: center;
+      justify-content: center;
+      padding: 1.75rem 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: radial-gradient(circle at 50% 25%, #26102E 0%, #120517 100%);
+      border: 2px solid rgba(255, 107, 157, 0.45);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.7), 0 0 35px rgba(255, 61, 127, 0.2);
+      text-align: center;
+    }
+
+    .lock-top {
+      background: rgba(14, 4, 18, 0.7);
+      color: var(--rose-soft);
+      padding: 2rem 1.5rem 2.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .lock-top small {
+      letter-spacing: 2.5px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .lock-body {
+      padding: 2.75rem 2rem 2.25rem;
+    }
+
+    .lock-body h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.85rem;
+      color: var(--rose-pink);
+      line-height: 1.12;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 20px rgba(255, 107, 157, 0.35);
+    }
+
+    .password-input {
+      text-align: center;
+      letter-spacing: 3px;
+      font-weight: 600;
+      width: 100%;
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    .error-msg {
+      color: #FF8FA3;
+      font-size: 0.8rem;
+      min-height: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Unlocked Stage Container */
+    .unlocked-stage {
+      display: none;
+      width: 100%;
+      max-width: 780px;
+      text-align: center;
+      animation: fadeIn 0.75s ease;
+    }
+
+    .reveal-header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      color: #ff9ec4;
+      text-shadow: 0 4px 22px rgba(255, 105, 180, 0.6);
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .reveal-subtitle {
+      font-size: 0.92rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd1e3;
+      margin-bottom: 1.65rem;
+    }
+
+    /* Ken Burns 4-Photo Slideshow Wrapper */
+    .slideshow-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 490px;
+      margin: 0 auto 1.75rem;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 61, 127, 0.25);
+      border: 3px solid rgba(255, 182, 213, 0.45);
+      background: #140724;
+      display: none;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1.2s ease-in-out, transform 4.5s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide-controls {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 20;
+      background: rgba(14, 4, 18, 0.45);
+      padding: 6px 12px;
+      border-radius: 50px;
+      backdrop-filter: blur(4px);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .dot.active {
+      background: #ff69b4;
+      transform: scale(1.3);
+    }
+
+    /* Music Bar */
+    .music-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 182, 213, 0.32);
+      margin-bottom: 1.75rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .music-btn {
+      background: linear-gradient(135deg, var(--rose-pink), var(--rose-deep));
+      border: none;
+      color: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--glow-rose);
+      flex-shrink: 0;
+    }
+
+    .song-info {
+      font-size: 0.82rem;
+      color: #ffd1e3;
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    .song-info span {
+      display: block;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    /* Glassmorphism Love Letter Card */
+    .message-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 182, 213, 0.26);
+      border-radius: 26px;
+      padding: 2.2rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      text-align: left;
+      line-height: 1.85;
+    }
+
+    .message-card h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.45rem;
+      color: #ff9ec4;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .love-letter-body {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.06rem;
+      color: #fcebf2;
+      white-space: pre-wrap;
+    }
+
+    .signature {
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      color: #ff85b3;
+      font-size: 1.65rem;
+      margin-top: 1.4rem;
+    }
+
+    /* Toast Notification */
+    .site-toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-15px);
+      background: #220E2A;
+      color: var(--rose-soft);
+      border: 1.5px solid var(--rose-pink);
+      padding: 0.75rem 1.35rem;
+      border-radius: 50px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 1200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), var(--glow-rose);
+      text-align: center;
+      max-width: 90vw;
+    }
+    .site-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Clean Website Footer (No Contact Bar) */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 2.5rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: auto;
+    }
+
+    .tagline {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      color: var(--rose-pink);
+      text-shadow: 0 4px 20px rgba(255, 107, 157, 0.45);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.06); }
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .motto-strip {
+        justify-content: center;
+      }
+      .gold-divider {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-subtitle {
+        margin: 0 auto 1.5rem;
+      }
+      .preview-showcase {
+        align-items: center;
+      }
+      .tablet-mockup {
+        align-self: center;
+        text-align: left;
+      }
+      .phone-frame {
+        align-self: center;
+        margin-top: -1.75rem;
+      }
+      .gift-card-stage {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .slideshow-wrapper {
+        height: 410px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="site-toast" class="site-toast" role="status"></div>
+
+  <!-- Hidden HTML5 Audio Players for Device-Uploaded Songs -->
+  <audio id="custom-bg-audio" loop preload="auto"></audio>
+  <audio id="preview-song-audio" preload="auto"></audio>
+
+  <!-- Full-Screen Occasion Particle Canvas -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- Occasion-Specific Tap-to-Open Curtain Overlay -->
+  <div id="opening-curtain" data-theme="birthday">
+    <div id="curtain-icon" class="curtain-icon">🎂</div>
+    <div id="curtain-badge" class="curtain-badge">A Personalised Surprise</div>
+    <h2 id="curtain-headline">For My Queen ❤️</h2>
+    <p id="curtain-subtext">I made a special digital celebration just for you...</p>
+    <button id="curtain-open-btn" type="button" onclick="unveilCelebration()">Tap to Open Your Gift 🎁</button>
+  </div>
+
+  <!-- Standard Website Top Navigation Bar -->
+  <header>
+    <a href="#" class="brand-wrap" onclick="switchTab('home', event)">
+      <span class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 12 20 22 4 22 4 12"></polyline>
+          <rect x="2" y="7" width="20" height="5"></rect>
+          <line x1="12" y1="22" x2="12" y2="7"></line>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        </svg>
+      </span>
+      <span class="brand-text-group">
+        <span class="brand">Ray's Celebrations</span>
+        <span class="brand-tagline-mini">Delight &bull; Honour &bull; Remember</span>
+      </span>
+    </a>
+
+    <nav class="header-nav" aria-label="Main Website Navigation">
+      <button type="button" id="nav-home" class="nav-btn active" onclick="switchTab('home')">
+        Home
+      </button>
+      <button type="button" id="nav-saved" class="nav-btn" onclick="switchTab('saved')">
+        Saved Gifts
+        <span id="saved-count-badge" class="saved-count-pill">0</span>
+      </button>
+      <button type="button" class="nav-cta" onclick="openServiceModal('Happy Birthday!', 'Custom Birthday Website')">
+        Create Gift ✨
+      </button>
+    </nav>
+  </header>
+
+  <!-- MAIN WEBSITE STUDIO -->
+  <main id="studio-view">
+
+    <!-- TAB 1: HOME & SERVICES -->
+    <div id="tab-home" class="site-tab active">
+      <div class="motto-strip">
+        <span class="motto-text">Delight &bull; Honour &bull; Remember</span>
+        <span class="motto-line"></span>
+      </div>
+
+      <section class="hero">
+        <div>
+          <h1 class="hero-title">MOONLIT<br><span>MEMORIES 💕💕</span></h1>
+          <div class="gold-divider"></div>
+          <p class="hero-subtitle">
+            Make their special day <span class="font-serif-italic" style="font-size:1.35rem; font-weight:600; color:var(--rose-soft);">unforgettable</span> with theatrical opening effects, 4-photo slideshows, custom melodies, and heart-shaped QR codes.
+          </p>
+
+          <div class="services-header-row">
+            <div class="badge">Services</div>
+            <div class="services-line"></div>
+          </div>
+          <p class="service-hint">Select any service below to open the message &amp; gift builder:</p>
+
+          <div class="services-list">
+            <button type="button" class="service-item" onclick="openServiceModal('Happy Birthday!', 'Custom Birthday Website')">
+              <span class="service-item-left">
+                <span class="service-icon">🎂</span>
+                <span>Custom Birthday Websites <small style="color:var(--rose-soft); font-weight:500;">(Confetti &amp; Birthday Tune)</small></span>
+              </span>
+              <span class="service-arrow">Create →</span>
+            </button>
+
+            <button type="button" class="service-item" onclick="openServiceModal('Happy Anniversary!', 'Romantic Anniversary Website')">
+              <span class="service-item-left">
+                <span class="service-icon">💖</span>
+                <span>Romantic Anniversary Websites <small style="color:var(--rose-soft); font-weight:500;">(Floating Hearts &amp; Waltz)</small></span>
+              </span>
+              <span class="service-arrow">Create →</span>
+            </button>
+
+            <button type="button" class="service-item" onclick="openServiceModal('Just Because I Love You', 'Personalised Love Letters & Messages')">
+              <span class="service-item-left">
+                <span class="service-icon">💌</span>
+                <span>Personalised Love Letters &amp; Messages <small style="color:var(--rose-soft); font-weight:500;">(Rose Petals &amp; Serenade)</small></span>
+              </span>
+              <span class="service-arrow">Create →</span>
+            </button>
+
+            <button type="button" class="service-item" onclick="openServiceModal('A Special Surprise For You', 'Heart-Shaped QR Code Format')">
+              <span class="service-item-left">
+                <span class="service-icon">💝</span>
+                <span>Heart-Shaped QR Code Format <small style="color:var(--rose-soft); font-weight:500;">(Starbursts &amp; Harp)</small></span>
+              </span>
+              <span class="service-arrow">Create →</span>
+            </button>
+
+            <button type="button" class="service-item" onclick="openServiceModal('Secret Celebration', 'Personalised Password & Secret Celebration')">
+              <span class="service-item-left">
+                <span class="service-icon">🔒</span>
+                <span>Personalised Password &amp; Secret Celebrations <small style="color:var(--rose-soft); font-weight:500;">(Fireworks &amp; Fanfare)</small></span>
+              </span>
+              <span class="service-arrow">Create →</span>
+            </button>
+
+            <button type="button" class="service-item" onclick="openServiceModal('Congratulations!', 'Congratulations & Milestones')">
+              <span class="service-item-left">
+                <span class="service-icon">🥂</span>
+                <span>Congratulations &amp; Milestones <small style="color:var(--rose-soft); font-weight:500;">(Gold Glitter &amp; March)</small></span>
+              </span>
+              <span class="service-arrow">Create →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dual Device Showcase (Anniversary Tablet + Birthday Smartphone) -->
+        <div class="preview-showcase">
+          <!-- Anniversary Tablet Mockup -->
+          <div class="tablet-mockup">
+            <div class="tablet-ribbon-badge">🎁</div>
+            <div class="tablet-brand">Ray's Celebrations</div>
+            <h2 class="tablet-title">Happy<br>Anniversary</h2>
+            <p class="tablet-desc">A little surprise for the love of your life...</p>
+            <button type="button" class="tablet-open-btn" onclick="launchFeaturedAnniversaryDemo()">
+              Open Gift →
+            </button>
+          </div>
+
+          <!-- Birthday Smartphone Mockup -->
+          <div class="phone-frame">
+            <div class="phone-header">
+              Ray's Celebrations
+              <div class="gift-emblem">🎁</div>
+            </div>
+            <div class="phone-body">
+              <h3>Happy Birthday, Happy!</h3>
+              <p>Celebrating the most amazing woman in my life ✨</p>
+              <div class="mock-dots">•••••</div>
+              <div class="mock-label">Enter Your Password</div>
+              <button type="button" class="btn-gold" onclick="launchFeaturedBirthdayDemo()">Unlock Gift 🎁</button>
+            </div>
+          </div>
+
+          <button type="button" class="nav-btn" style="width:100%; max-width:340px; justify-content:center; margin-top:1.1rem;" onclick="openServiceModal('Happy Birthday!', 'Custom Birthday Website')">
+            ✨ Create Your Own Personalised Gift
+          </button>
+        </div>
+      </section>
+
+      <!-- GENERATED KEEPSAKE CARD, SHORT LINK & QR CODE -->
+      <section id="share-result" class="share-result">
+        <span style="color: var(--rose-soft); letter-spacing: 2px; font-size: 0.74rem; text-transform: uppercase;">Your Digital Keepsake Card Is Ready</span>
+        <h2 class="font-serif-italic" style="font-size: 2.25rem; margin: 0.3rem 0;">Send Your Gift Card &amp; Link</h2>
+        <p style="font-size: 0.88rem; opacity: 0.92;">Download the keepsake card PNG or send the link with the secret password.</p>
+
+        <div class="gift-card-stage">
+          <!-- Keepsake Card Preview -->
+          <div class="visual-gift-card">
+            <div class="vgc-banner">Ray's Celebrations Keepsake Card</div>
+            <div class="vgc-body">
+              <img id="vgc-photo" class="vgc-photo" alt="Gift memory" />
+              <div id="vgc-occasion" class="vgc-title">Happy Birthday!</div>
+              <div id="vgc-recipient" class="vgc-recipient">For Happy</div>
+              <p id="vgc-excerpt" class="vgc-excerpt">"Wishing you endless joy..."</p>
+              <div class="vgc-footer">
+                <div>
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted);">Scan to Unlock Gift</div>
+                  <div style="font-size:0.8rem; font-weight:700; color:var(--rose-pink);">Password Protected 🔒</div>
+                  <div id="vgc-sender" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.1rem; color:var(--rose-soft); margin-top:0.15rem;"></div>
+                </div>
+                <div id="vgc-qr-mini" class="vgc-qr-mini"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Heart-Accent QR & Share Links -->
+          <div class="links-panel">
+            <div class="heart-qr-wrapper">
+              <div id="qrcode"></div>
+              <div class="heart-badge">♥</div>
+            </div>
+
+            <div class="link-field-group">
+              <small id="short-link-label">Short Shareable Link</small>
+              <div class="share-link-box">
+                <input type="text" id="short-url" readonly placeholder="Generating short link..." />
+                <button type="button" class="btn-gold btn-send" onclick="copyField('short-url')">Copy</button>
+              </div>
+            </div>
+
+            <div class="link-field-group">
+              <small>Direct Full Gift Link</small>
+              <div class="share-link-box">
+                <input type="text" id="generated-url" readonly />
+                <button type="button" class="btn-gold btn-send btn-light" onclick="copyField('generated-url')">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="send-actions">
+          <button type="button" class="btn-gold btn-send" onclick="downloadGiftCardPNG()">
+            🎴 Download Gift Card (PNG)
+          </button>
+          <a id="whatsapp-share-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold btn-send">
+            💬 Send via WhatsApp
+          </a>
+          <a id="email-share-btn" href="#" class="btn-gold btn-send">
+            ✉️ Send via Email
+          </a>
+          <button type="button" class="btn-gold btn-send" onclick="nativeShare()">
+            📤 Share Link
+          </button>
+          <button type="button" class="btn-gold btn-send btn-light" onclick="previewGeneratedGift()">
+            Preview Recipient Screen ↗
+          </button>
+        </div>
+
+        <div id="send-status" class="send-status"></div>
+      </section>
+    </div>
+
+    <!-- TAB 2: SAVED GIFTS -->
+    <div id="tab-saved" class="site-tab">
+      <div class="saved-header">
+        <div>
+          <span class="badge" style="margin-bottom:0.35rem;">Browser Vault</span>
+          <h2>My Saved Gifts</h2>
+        </div>
+        <button type="button" class="nav-cta" onclick="openServiceModal('Happy Birthday!', 'Custom Birthday Website')">+ New Gift</button>
+      </div>
+
+      <div id="saved-gifts-container"></div>
+    </div>
+
+  </main>
+
+  <!-- SERVICE POP-UP MODAL DIALOGUE BOX -->
+  <div id="service-modal" class="modal-backdrop" onclick="if(event.target===this) closeServiceModal()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" aria-label="Close" onclick="closeServiceModal()">×</button>
+
+      <div class="modal-header">
+        <span id="modal-service-badge" class="badge" style="margin-bottom:0.45rem;">Custom Birthday Website</span>
+        <h2 id="modal-title">Personalise Your Digital Gift</h2>
+        <p style="color: var(--text-muted); font-size: 0.86rem;">Each occasion unlocks its own theatrical curtain reveal, particle effect &amp; custom melody.</p>
+      </div>
+
+      <form id="gift-form" class="form-grid" onsubmit="generateGift(event)">
+        <div class="form-group">
+          <label for="occasion">Occasion &amp; Opening Theme</label>
+          <select id="occasion" required>
+            <option value="Happy Birthday!">🎂 Happy Birthday! (Confetti &amp; Birthday Tune)</option>
+            <option value="Happy Anniversary!">💖 Happy Anniversary! (Floating Hearts &amp; Waltz)</option>
+            <option value="Just Because I Love You">💌 Just Because I Love You (Rose Petals &amp; Serenade)</option>
+            <option value="A Special Surprise For You">💝 A Special Surprise For You (Starbursts &amp; Harp)</option>
+            <option value="Secret Celebration">🔒 Secret Celebration (Fireworks &amp; Fanfare)</option>
+            <option value="Congratulations!">🥂 Congratulations! (Gold Glitter &amp; March)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="recipient">Recipient's Name</label>
+          <input type="text" id="recipient" placeholder="e.g., Happy or Ama" required />
+        </div>
+
+        <div class="form-group">
+          <label for="subtitle">Card Subtitle</label>
+          <input type="text" id="subtitle" placeholder="e.g., Celebrating the most amazing woman in my life ✨" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Secret Unlock Password</label>
+          <input type="text" id="password" placeholder="e.g., 1402 or Forever" required />
+        </div>
+
+        <div class="form-group">
+          <label for="photoInput">Memory Photos (Up to 4 for Slideshow)</label>
+          <input type="file" id="photoInput" accept="image/*" multiple style="display:none;" onchange="handleGalleryPhotos(event)" />
+          <div class="gallery-picker" onclick="document.getElementById('photoInput').click()">
+            <span id="gallery-label" class="gallery-picker-text">🖼️ Add up to 4 slideshow photos…</span>
+            <span style="font-size:0.76rem; font-weight:700; color:var(--rose-pink);">Browse</span>
+          </div>
+          <div id="gallery-thumbs-grid" class="gallery-thumbs-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="sender">Sender Sign-off</label>
+          <input type="text" id="sender" placeholder="e.g., Forever yours, Your Boyfriend ❤️" required />
+        </div>
+
+        <div class="form-group full">
+          <label for="audioInput">Background Song (From Device — Optional)</label>
+          <input type="file" id="audioInput" accept="audio/*" style="display:none;" onchange="handleDeviceAudio(event)" />
+          <div class="gallery-picker" onclick="document.getElementById('audioInput').click()">
+            <span id="audio-picker-label" class="gallery-picker-text">🎵 Choose a song from your device (MP3, WAV, M4A, OGG)…</span>
+            <span style="font-size:0.76rem; font-weight:700; color:var(--rose-pink);">Browse Audio</span>
+          </div>
+          <div id="audio-preview-pill" class="audio-preview-pill">
+            <div class="audio-pill-meta">
+              <span id="audio-pill-name" class="audio-pill-name">song.mp3</span>
+              <span id="audio-pill-size" class="audio-pill-size">0 MB • Ready for celebration</span>
+            </div>
+            <div class="audio-pill-actions">
+              <button type="button" id="audio-preview-btn" class="audio-mini-play" onclick="togglePreviewAudio()">▶ Test</button>
+              <button type="button" class="audio-mini-remove" onclick="removeDeviceAudio()" aria-label="Remove song">×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label for="message">Personalised Love Letter</label>
+          <textarea id="message" placeholder="Write your heartfelt message here..." required></textarea>
+        </div>
+
+        <div class="form-group full">
+          <button type="submit" class="btn-gold" style="padding: 1rem; font-size: 0.98rem;">
+            Generate Gift Card, Link &amp; QR Code →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECIPIENT PASSWORD GATE & GIFT REVEAL VIEW -->
+  <section id="recipient-view">
+    <div id="lock-screen" class="lock-card">
+      <div class="lock-top">
+        <small>Ray's Celebrations</small>
+        <div id="lock-recipient-name" style="font-weight: 700; font-size: 1.1rem; margin-top: 0.25rem; color: #fff;">For You</div>
+        <div id="lock-emblem" class="gift-emblem">🎁</div>
+      </div>
+      <div class="lock-body">
+        <h1 id="lock-occasion">Happy Birthday!</h1>
+        <p id="lock-subtitle" style="font-size: 0.88rem; color: var(--text-muted);">A little surprise awaits inside.</p>
+
+        <input type="password" id="unlock-input" class="password-input" placeholder="•••••" onkeyup="if(event.key==='Enter') attemptUnlock()" />
+        <div class="mock-label">Enter Your Password</div>
+        <div id="unlock-error" class="error-msg"></div>
+
+        <button type="button" class="btn-gold" onclick="attemptUnlock()">Unlock Gift</button>
+        <div style="margin-top: 1rem;">
+          <button type="button" class="nav-btn" style="font-size: 0.74rem; padding: 0.42rem 0.9rem;" onclick="resetToHome()">← Back to Website</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNLOCKED CELEBRATION STAGE (Slideshow + Music Bar + Love Letter Card) -->
+    <div id="unlocked-stage" class="unlocked-stage">
+      <div class="reveal-header">
+        <h1 id="reveal-title">Happy Birthday, Happy!</h1>
+        <p id="reveal-subtitle" class="reveal-subtitle">Celebrating the most amazing woman in my life ✨</p>
+      </div>
+
+      <!-- 4-Photo Ken Burns Slideshow -->
+      <div id="slideshow-wrapper" class="slideshow-wrapper">
+        <div id="slides-container"></div>
+        <div id="slide-controls" class="slide-controls"></div>
+      </div>
+
+      <!-- Music Bar -->
+      <div class="music-bar">
+        <button type="button" class="music-btn" id="play-pause-btn" onclick="toggleMusic()">⏸</button>
+        <div class="song-info">
+          <span id="song-title-display">Birthday Celebration Melody</span>
+          <div id="song-status-display">Now Playing for Your Special Day 🎶</div>
+        </div>
+      </div>
+
+      <!-- Glassmorphism Love Letter Card -->
+      <section class="message-card">
+        <h3 id="letter-heading">My Love Letter to You</h3>
+        <div id="reveal-message" class="love-letter-body"></div>
+        <div id="reveal-sender" class="signature"></div>
+      </section>
+
+      <div style="margin-top: 1.5rem; margin-bottom: 1rem;">
+        <button type="button" class="nav-btn" onclick="resetToHome()">Create Your Own Digital Gift</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Cursive Footer (No Contact Bar) -->
+  <footer>
+    <p class="tagline">One tap. Endless emotions.</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'ray_celebrations_saved_gifts_v2';
+    const AUDIO_DB_NAME = 'RayCelebrationsAudioDB';
+    const AUDIO_STORE_NAME = 'songs';
+    let currentGiftData = null;
+    let lastGeneratedGift = null;
+    let selectedPhotosArray = [];
+
+    // Device Audio Upload & Memory Cache State
+    let selectedAudioAsset = null; // { file, blob, name, sizeText, objectUrl }
+    const memoryAudioCache = {};   // { [audioId]: { blob, name, objectUrl } }
+    let activeCustomAudioUrl = null;
+
+    // Slideshow State
+    let currentSlide = 0;
+    let slideInterval = null;
+
+    // Synthesized Music Box State
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlayingMusic = false;
+
+    // =========================================================================
+    // OCCASION OPENING EFFECTS, THEMES & MELODIES CONFIGURATION
+    // =========================================================================
+    const OCCASION_EFFECTS = {
+      'Happy Birthday!': {
+        theme: 'birthday',
+        icon: '🎂',
+        badge: 'Birthday Celebration',
+        headline: (name) => `Happy Birthday, ${name}! ❤️`,
+        subtext: 'I made a little birthday surprise just for you...',
+        button: 'Tap to Open Your Birthday Gift 🎁',
+        letterHeading: 'My Birthday Wish for You',
+        songTitle: 'Birthday Celebration Melody',
+        particleType: 'confetti',
+        colors: ['#ff4b8b', '#ff9ec4', '#ffd700', '#ffffff', '#c77dff'],
+        notes: [261.63, 261.63, 293.66, 261.63, 349.23, 329.63, 261.63, 261.63, 293.66, 261.63, 392.00, 349.23],
+        tempo: 480,
+        wave: 'triangle'
+      },
+      'Happy Anniversary!': {
+        theme: 'anniversary',
+        icon: '💖',
+        badge: 'Romantic Anniversary',
+        headline: (name) => `Happy Anniversary, ${name} 💕`,
+        subtext: 'Every year with you is my favorite chapter...',
+        button: 'Tap to Unveil Our Love Story 🤍',
+        letterHeading: 'My Anniversary Love Letter',
+        songTitle: 'Romantic Anniversary Waltz',
+        particleType: 'hearts',
+        colors: ['#ff3d7f', '#ff6b9d', '#ffb3c6', '#ffd6e0', '#ffffff'],
+        notes: [261.63, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25, 440.00, 349.23],
+        tempo: 560,
+        wave: 'sine'
+      },
+      'Just Because I Love You': {
+        theme: 'love',
+        icon: '🌹',
+        badge: 'A Note From My Heart',
+        headline: (name) => `For My Love, ${name} 🌹`,
+        subtext: 'No special occasion needed—just a reminder of how much I adore you...',
+        button: 'Tap to Read Your Love Letter 💌',
+        letterHeading: 'My Love Letter to You',
+        songTitle: 'Tender Rose Serenade',
+        particleType: 'petals',
+        colors: ['#d90429', '#ef233c', '#ff4d6d', '#ff758f', '#ffb3c1'],
+        notes: [329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 349.23, 440.00, 523.25, 587.33, 523.25, 440.00],
+        tempo: 650,
+        wave: 'sine'
+      },
+      'A Special Surprise For You': {
+        theme: 'surprise',
+        icon: '✨',
+        badge: 'Magical Surprise Inside',
+        headline: (name) => `A Surprise For You, ${name} ✨`,
+        subtext: 'Close your eyes, make a wish, and tap below...',
+        button: 'Tap to Reveal Your Surprise 🪄',
+        letterHeading: 'A Special Message Just For You',
+        songTitle: 'Starlight Music Box',
+        particleType: 'sparkles',
+        colors: ['#ffd700', '#fff3b0', '#ff85b3', '#e0aaff', '#ffffff'],
+        notes: [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 659.25, 523.25, 392.00, 493.88, 587.33, 783.99],
+        tempo: 420,
+        wave: 'sine'
+      },
+      'Secret Celebration': {
+        theme: 'secret',
+        icon: '🎆',
+        badge: 'VIP Secret Invitation',
+        headline: (name) => `Secret Celebration, ${name} 🥂`,
+        subtext: 'You unlocked the private VIP celebration...',
+        button: 'Tap to Launch the Celebration 🎆',
+        letterHeading: 'Your Secret Celebration Note',
+        songTitle: 'Midnight Fireworks Fanfare',
+        particleType: 'fireworks',
+        colors: ['#ff4b8b', '#00f5d4', '#fee440', '#9b5de5', '#ffffff'],
+        notes: [392.00, 392.00, 523.25, 659.25, 523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 783.99, 1046.50],
+        tempo: 440,
+        wave: 'triangle'
+      },
+      'Congratulations!': {
+        theme: 'congrats',
+        icon: '🥂',
+        badge: 'Milestone Achievement',
+        headline: (name) => `Congratulations, ${name}! 🏆`,
+        subtext: 'So proud of everything you have achieved...',
+        button: 'Tap to Celebrate Your Win 🎉',
+        letterHeading: 'Celebrating Your Achievement',
+        songTitle: 'Triumphant Celebration March',
+        particleType: 'ribbons',
+        colors: ['#ffd700', '#ffb703', '#fb8500', '#ff6b9d', '#ffffff'],
+        notes: [261.63, 329.63, 392.00, 523.25, 392.00, 523.25, 659.25, 523.25, 659.25, 783.99, 659.25, 523.25],
+        tempo: 450,
+        wave: 'triangle'
+      }
+    };
+
+    function getEffectConfig(occasion) {
+      return OCCASION_EFFECTS[occasion] || OCCASION_EFFECTS['Happy Birthday!'];
+    }
+
+    // =========================================================================
+    // 1. INDEXEDDB AUDIO STORAGE & TOAST NOTIFICATION HELPER
+    // =========================================================================
+    function openAudioDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open(AUDIO_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(AUDIO_STORE_NAME)) {
+            db.createObjectStore(AUDIO_STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveAudioToDB(audioId, blob, name) {
+      if (!audioId || !blob) return;
+      const objUrl = URL.createObjectURL(blob);
+      memoryAudioCache[audioId] = { blob, name, objectUrl: objUrl };
+      try {
+        const db = await openAudioDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, 'readwrite');
+          tx.objectStore(AUDIO_STORE_NAME).put({ id: audioId, blob, name });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_) {}
+    }
+
+    async function getAudioFromDB(audioId) {
+      if (!audioId) return null;
+      if (memoryAudioCache[audioId]) {
+        return memoryAudioCache[audioId];
+      }
+      try {
+        const db = await openAudioDB();
+        const record = await new Promise((resolve, reject) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, 'readonly');
+          const req = tx.objectStore(AUDIO_STORE_NAME).get(audioId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        if (record && record.blob) {
+          const objUrl = URL.createObjectURL(record.blob);
+          const cached = { blob: record.blob, name: record.name, objectUrl: objUrl };
+          memoryAudioCache[audioId] = cached;
+          return cached;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function deleteAudioFromDB(audioId) {
+      if (!audioId) return;
+      if (memoryAudioCache[audioId]) {
+        try { URL.revokeObjectURL(memoryAudioCache[audioId].objectUrl); } catch (_) {}
+        delete memoryAudioCache[audioId];
+      }
+      try {
+        const db = await openAudioDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, 'readwrite');
+          tx.objectStore(AUDIO_STORE_NAME).delete(audioId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('site-toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+    }
+
+    // =========================================================================
+    // 2. WEBSITE NAVIGATION & LOCAL SAVED GIFTS VAULT
+    // =========================================================================
+    function switchTab(tabName, e) {
+      if (e) e.preventDefault();
+      stopMusic();
+      stopParticles();
+      clearInterval(slideInterval);
+      document.getElementById('opening-curtain').classList.remove('active');
+
+      if (window.location.hash.startsWith('#gift=')) {
+        history.pushState("", document.title, window.location.pathname + window.location.search);
+      }
+
+      document.getElementById('recipient-view').style.display = 'none';
+      document.getElementById('studio-view').style.display = 'block';
+
+      document.querySelectorAll('.site-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      if (tabName === 'saved') {
+        document.getElementById('tab-saved').classList.add('active');
+        document.getElementById('nav-saved').classList.add('active');
+        renderSavedGifts();
+      } else {
+        document.getElementById('tab-home').classList.add('active');
+        document.getElementById('nav-home').classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetToHome() {
+      switchTab('home');
+    }
+
+    function getSavedGifts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveGiftToVault(giftObj, shareUrl, shortUrl) {
+      const list = getSavedGifts();
+      const entry = {
+        id: Date.now().toString(36),
+        createdAt: new Date().toLocaleDateString(),
+        data: giftObj,
+        shareUrl,
+        shortUrl
+      };
+      list.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 25)));
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const count = getSavedGifts().length;
+      const badge = document.getElementById('saved-count-badge');
+      badge.textContent = count;
+      if (count > 0) badge.classList.add('show');
+      else badge.classList.remove('show');
+    }
+
+    function deleteSavedGift(id) {
+      const list = getSavedGifts();
+      const target = list.find(item => item.id === id);
+      if (target && target.data && target.data.audioId) {
+        deleteAudioFromDB(target.data.audioId);
+      }
+      const filtered = list.filter(item => item.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+      updateSavedBadge();
+      renderSavedGifts();
+      showToast('Gift removed from Saved Gifts.');
+    }
+
+    function loadSavedGiftIntoCard(id) {
+      const found = getSavedGifts().find(item => item.id === id);
+      if (!found) return;
+      switchTab('home');
+      presentGeneratedGift(found.data, found.shareUrl, found.shortUrl || found.shareUrl);
+      showToast(`Loaded gift for ${found.data.recipient}`);
+    }
+
+    function renderSavedGifts() {
+      const container = document.getElementById('saved-gifts-container');
+      const list = getSavedGifts();
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:2.4rem; margin-bottom:0.5rem;">💌</div>
+            <h3 class="font-serif-italic" style="font-size:1.8rem; color:var(--rose-pink); margin-bottom:0.4rem;">No Saved Gifts Yet</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.25rem;">Create a personalised digital gift card and it will be saved here in your browser for easy re-sharing.</p>
+            <button type="button" class="btn-gold" style="width:auto;" onclick="openServiceModal('Happy Birthday!', 'Custom Birthday Website')">Create Your First Gift</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="saved-grid">${list.map(item => {
+        const thumb = (item.data.photos && item.data.photos[0]) || item.data.photoUrl;
+        const hasSong = Boolean(item.data.audioId || item.data.customSongName);
+        return `
+        <div class="saved-card">
+          <div class="saved-card-top">
+            ${thumb
+              ? `<img src="${thumb}" class="saved-avatar" alt="Memory" />`
+              : `<div class="saved-avatar">🎁</div>`}
+            <div>
+              <h3>${escapeHtml(item.data.occasion)}</h3>
+              <div class="saved-meta">For <strong>${escapeHtml(item.data.recipient)}</strong> &bull; ${escapeHtml(item.createdAt)}</div>
+              <div class="saved-meta">Password: <strong>${escapeHtml(item.data.password)}</strong></div>
+              ${hasSong ? `<div class="song-badge-tag">🎵 Custom Song${item.data.customSongName ? `: ${escapeHtml(item.data.customSongName)}` : ''}</div>` : ''}
+            </div>
+          </div>
+          <div class="saved-actions">
+            <button type="button" class="mini-btn primary" onclick="loadSavedGiftIntoCard('${item.id}')">Open Card &amp; QR</button>
+            <button type="button" class="mini-btn" onclick="copyTextDirectly('${escapeAttr(item.shortUrl || item.shareUrl)}')">Copy Link</button>
+            <button type="button" class="mini-btn danger" onclick="deleteSavedGift('${item.id}')">Delete</button>
+          </div>
+        </div>
+      `;}).join('')}</div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'");
+    }
+
+    // =========================================================================
+    // 3. MODAL DIALOGUE & MULTI-PHOTO SLIDESHOW COMPRESSION (UP TO 4 PHOTOS)
+    // =========================================================================
+    function openServiceModal(defaultOccasion, serviceLabel) {
+      document.getElementById('modal-service-badge').textContent = serviceLabel || 'Personalised Digital Gift';
+      const occasionSelect = document.getElementById('occasion');
+      for (let i = 0; i < occasionSelect.options.length; i++) {
+        if (occasionSelect.options[i].value === defaultOccasion) {
+          occasionSelect.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('service-modal').classList.add('open');
+    }
+
+    function closeServiceModal() {
+      stopPreviewAudio();
+      document.getElementById('service-modal').classList.remove('open');
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes) return '0 KB';
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function handleDeviceAudio(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      stopPreviewAudio();
+      if (selectedAudioAsset && selectedAudioAsset.objectUrl) {
+        try { URL.revokeObjectURL(selectedAudioAsset.objectUrl); } catch (_) {}
+      }
+
+      const cleanTitle = file.name.replace(/\.[^/.]+$/, '');
+      const objectUrl = URL.createObjectURL(file);
+      selectedAudioAsset = {
+        file,
+        blob: file,
+        name: cleanTitle,
+        fullFileName: file.name,
+        sizeText: formatFileSize(file.size),
+        objectUrl
+      };
+
+      document.getElementById('audio-picker-label').textContent = `🎵 Selected: ${file.name}`;
+      document.getElementById('audio-pill-name').textContent = file.name;
+      document.getElementById('audio-pill-size').textContent = `${selectedAudioAsset.sizeText} • Ready for celebration`;
+      document.getElementById('audio-preview-pill').classList.add('active');
+    }
+
+    function togglePreviewAudio() {
+      const previewPlayer = document.getElementById('preview-song-audio');
+      const btn = document.getElementById('audio-preview-btn');
+      if (!selectedAudioAsset) return;
+
+      if (!previewPlayer.paused) {
+        previewPlayer.pause();
+        btn.textContent = '▶ Test';
+      } else {
+        previewPlayer.src = selectedAudioAsset.objectUrl;
+        previewPlayer.play().then(() => {
+          btn.textContent = '⏸ Pause';
+        }).catch(() => {
+          showToast('Unable to preview this audio format in browser.');
+        });
+      }
+    }
+
+    function stopPreviewAudio() {
+      const previewPlayer = document.getElementById('preview-song-audio');
+      const btn = document.getElementById('audio-preview-btn');
+      if (previewPlayer) {
+        previewPlayer.pause();
+        previewPlayer.currentTime = 0;
+      }
+      if (btn) btn.textContent = '▶ Test';
+    }
+
+    function removeDeviceAudio() {
+      stopPreviewAudio();
+      if (selectedAudioAsset && selectedAudioAsset.objectUrl) {
+        try { URL.revokeObjectURL(selectedAudioAsset.objectUrl); } catch (_) {}
+      }
+      selectedAudioAsset = null;
+      const input = document.getElementById('audioInput');
+      if (input) input.value = '';
+      document.getElementById('audio-picker-label').textContent = '🎵 Choose a song from your device (MP3, WAV, M4A, OGG)…';
+      document.getElementById('audio-preview-pill').classList.remove('active');
+    }
+
+    document.getElementById('preview-song-audio').addEventListener('ended', () => {
+      const btn = document.getElementById('audio-preview-btn');
+      if (btn) btn.textContent = '▶ Test';
+    });
+
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const maxDim = 320;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            let quality = 0.58;
+            let compressed = canvas.toDataURL('image/jpeg', quality);
+            while (compressed.length > 1800 && quality > 0.22) {
+              quality -= 0.08;
+              compressed = canvas.toDataURL('image/jpeg', quality);
+            }
+            resolve(compressed);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleGalleryPhotos(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const remainingSlots = 4 - selectedPhotosArray.length;
+      const toProcess = files.slice(0, remainingSlots);
+
+      for (const file of toProcess) {
+        const compressed = await compressImageFile(file);
+        selectedPhotosArray.push(compressed);
+      }
+
+      event.target.value = '';
+      renderGalleryThumbs();
+    }
+
+    function removeGalleryPhotoAt(idx) {
+      selectedPhotosArray.splice(idx, 1);
+      renderGalleryThumbs();
+    }
+
+    function renderGalleryThumbs() {
+      const grid = document.getElementById('gallery-thumbs-grid');
+      const label = document.getElementById('gallery-label');
+
+      if (selectedPhotosArray.length === 0) {
+        grid.classList.remove('active');
+        grid.innerHTML = '';
+        label.textContent = '🖼️ Add up to 4 slideshow photos…';
+        return;
+      }
+
+      label.textContent = `🖼️ ${selectedPhotosArray.length} of 4 slideshow photo(s) ready`;
+      grid.classList.add('active');
+      grid.innerHTML = selectedPhotosArray.map((src, i) => `
+        <div class="gallery-thumb-wrap">
+          <img src="${src}" class="gallery-thumb" alt="Slide ${i + 1}" />
+          <button type="button" class="thumb-remove-x" onclick="removeGalleryPhotoAt(${i})" aria-label="Remove photo">×</button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 4. ENCODING, SHORT LINK, CARD GENERATOR & SHARING
+    // =========================================================================
+    function encodeData(obj) {
+      const json = JSON.stringify(obj);
+      return btoa(encodeURIComponent(json).replace(/%([0-9A-F]{2})/g, (_, p1) =>
+        String.fromCharCode('0x' + p1)
+      ));
+    }
+
+    function decodeData(str) {
+      const json = decodeURIComponent(Array.prototype.map.call(atob(str), c =>
+        '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+      ).join(''));
+      return JSON.parse(json);
+    }
+
+    async function buildShortShareLink(fullUrl) {
+      const shortInput = document.getElementById('short-url');
+      const labelEl = document.getElementById('short-link-label');
+      shortInput.value = 'Creating short link...';
+
+      const googleRedirectUrl = `https://www.google.com/url?q=${encodeURIComponent(fullUrl)}`;
+
+      if (fullUrl.startsWith('file://') || fullUrl.startsWith('blob:')) {
+        labelEl.textContent = 'Google Redirect Link';
+        shortInput.value = googleRedirectUrl;
+        return googleRedirectUrl;
+      }
+
+      try {
+        const res = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(fullUrl)}`);
+        if (res.ok) {
+          const json = await res.json();
+          if (json.shorturl) {
+            labelEl.textContent = 'Short Shareable Link';
+            shortInput.value = json.shorturl;
+            return json.shorturl;
+          }
+        }
+      } catch (_) {}
+
+      labelEl.textContent = 'Google Share Link';
+      shortInput.value = googleRedirectUrl;
+      return googleRedirectUrl;
+    }
+
+    function updateSendChannels(data, linkToShare) {
+      const text = `🎁 ${data.occasion} A special digital gift card has been created for ${data.recipient}!\n\nOpen here: ${linkToShare}\nSecret Password: ${data.password}`;
+      const subject = `${data.occasion} — A Personalised Digital Gift for ${data.recipient}`;
+
+      document.getElementById('whatsapp-share-btn').href =
+        `https://wa.me/?text=${encodeURIComponent(text)}`;
+      document.getElementById('email-share-btn').href =
+        `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    }
+
+    function presentGeneratedGift(data, shareUrl, existingShortUrl) {
+      lastGeneratedGift = data;
+      document.getElementById('generated-url').value = shareUrl;
+      if (existingShortUrl) {
+        document.getElementById('short-url').value = existingShortUrl;
+      }
+      document.getElementById('send-status').textContent = '';
+
+      // Populate Keepsake Card Preview
+      document.getElementById('vgc-occasion').textContent = data.occasion;
+      document.getElementById('vgc-recipient').textContent = `For ${data.recipient}`;
+      document.getElementById('vgc-excerpt').textContent = `"${data.message}"`;
+      document.getElementById('vgc-sender').textContent = data.sender;
+
+      const vgcPhoto = document.getElementById('vgc-photo');
+      const primaryPhoto = (data.photos && data.photos[0]) || data.photoUrl;
+      if (primaryPhoto) {
+        vgcPhoto.src = primaryPhoto;
+        vgcPhoto.style.display = 'block';
+      } else {
+        vgcPhoto.style.display = 'none';
+      }
+
+      // Render QR Codes
+      const qrContainer = document.getElementById('qrcode');
+      const miniQrContainer = document.getElementById('vgc-qr-mini');
+      qrContainer.innerHTML = '';
+      miniQrContainer.innerHTML = '';
+
+      const ecLevel = shareUrl.length > 1600 ? QRCode.CorrectLevel.L : QRCode.CorrectLevel.M;
+      try {
+        new QRCode(qrContainer, {
+          text: shareUrl,
+          width: 162,
+          height: 162,
+          colorDark: "#1C0B22",
+          colorLight: "#ffffff",
+          correctLevel: ecLevel
+        });
+        new QRCode(miniQrContainer, {
+          text: shareUrl,
+          width: 60,
+          height: 60,
+          colorDark: "#1C0B22",
+          colorLight: "#ffffff",
+          correctLevel: ecLevel
+        });
+      } catch (err) {
+        qrContainer.innerHTML = '<p style="color:#1C0B22;font-size:0.74rem;padding:0.8rem;">Link ready! Use the Copy or WhatsApp buttons below.</p>';
+      }
+
+      const resultBox = document.getElementById('share-result');
+      resultBox.classList.add('active');
+      resultBox.scrollIntoView({ behavior: 'smooth' });
+      updateSendChannels(data, existingShortUrl || shareUrl);
+    }
+
+    async function generateGift(e) {
+      e.preventDefault();
+      stopPreviewAudio();
+
+      let audioId = '';
+      let customSongName = '';
+      if (selectedAudioAsset && selectedAudioAsset.blob) {
+        audioId = `song_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+        customSongName = selectedAudioAsset.name;
+        await saveAudioToDB(audioId, selectedAudioAsset.blob, customSongName);
+      }
+
+      const data = {
+        occasion: document.getElementById('occasion').value,
+        recipient: document.getElementById('recipient').value.trim(),
+        subtitle: document.getElementById('subtitle').value.trim(),
+        password: document.getElementById('password').value.trim(),
+        photos: [...selectedPhotosArray],
+        photoUrl: selectedPhotosArray[0] || '',
+        sender: document.getElementById('sender').value.trim(),
+        message: document.getElementById('message').value.trim(),
+        audioId,
+        customSongName
+      };
+
+      const encoded = encodeData(data);
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = `${baseUrl}#gift=${encoded}`;
+
+      closeServiceModal();
+      switchTab('home');
+      presentGeneratedGift(data, shareUrl, null);
+
+      const bestShareLink = await buildShortShareLink(shareUrl);
+      updateSendChannels(data, bestShareLink);
+      saveGiftToVault(data, shareUrl, bestShareLink);
+      showToast(audioId ? 'Gift card & custom song saved!' : 'Gift card created & saved to Saved Gifts!');
+    }
+
+    function downloadGiftCardPNG() {
+      if (!lastGeneratedGift) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      canvas.height = 1150;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createRadialGradient(450, 380, 60, 450, 575, 760);
+      bgGrad.addColorStop(0, '#3b0d38');
+      bgGrad.addColorStop(1, '#120621');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#FF6B9D';
+      ctx.lineWidth = 16;
+      ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+      ctx.fillStyle = 'rgba(14, 4, 18, 0.9)';
+      ctx.fillRect(32, 32, canvas.width - 64, 130);
+
+      ctx.fillStyle = '#FFA3C4';
+      ctx.font = 'bold 22px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText("RAY'S CELEBRATIONS KEEPSAKE CARD", canvas.width / 2, 108);
+
+      ctx.fillStyle = '#FF6B9D';
+      ctx.font = 'italic bold 64px Georgia, serif';
+      ctx.fillText(lastGeneratedGift.occasion, canvas.width / 2, 260);
+
+      ctx.fillStyle = '#FFA3C4';
+      ctx.font = 'bold 28px Montserrat, sans-serif';
+      ctx.fillText(`FOR ${lastGeneratedGift.recipient.toUpperCase()}`, canvas.width / 2, 315);
+
+      ctx.fillStyle = 'rgba(34, 14, 42, 0.92)';
+      ctx.fillRect(90, 365, canvas.width - 180, 420);
+      ctx.strokeStyle = 'rgba(255, 107, 157, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(90, 365, canvas.width - 180, 420);
+
+      ctx.fillStyle = '#FFF5F8';
+      ctx.font = 'italic 28px Georgia, serif';
+      wrapCanvasText(ctx, `"${lastGeneratedGift.message}"`, canvas.width / 2, 435, canvas.width - 250, 42, 6);
+
+      ctx.fillStyle = '#FF6B9D';
+      ctx.font = 'italic 34px Georgia, serif';
+      ctx.fillText(lastGeneratedGift.sender, canvas.width / 2, 745);
+
+      const qrCanvas = document.querySelector('#qrcode canvas');
+      if (qrCanvas) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(590, 835, 210, 210);
+        ctx.strokeStyle = '#FF6B9D';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(590, 835, 210, 210);
+        ctx.drawImage(qrCanvas, 605, 850, 180, 180);
+      }
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFF5F8';
+      ctx.font = 'bold 26px Montserrat, sans-serif';
+      ctx.fillText('Scan QR Code to Open', 95, 895);
+
+      ctx.fillStyle = '#D2B8C6';
+      ctx.font = '22px Montserrat, sans-serif';
+      ctx.fillText('Enter your secret password', 95, 935);
+      ctx.fillText('to unlock your full digital gift.', 95, 968);
+
+      ctx.fillStyle = '#FF6B9D';
+      ctx.font = 'italic 28px Georgia, serif';
+      ctx.fillText('One tap. Endless emotions.', 95, 1025);
+
+      const link = document.createElement('a');
+      link.download = `${lastGeneratedGift.recipient.toLowerCase().replace(/\s+/g, '-')}-keepsake-card.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Keepsake Gift Card downloaded!');
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      const words = text.split(/\s+/);
+      let line = '';
+      let lineCount = 0;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          lineCount++;
+          if (lineCount === maxLines) {
+            ctx.fillText(line.trim() + '…"', x, y);
+            return;
+          }
+          ctx.fillText(line.trim(), x, y);
+          line = words[n] + ' ';
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, y);
+    }
+
+    function copyTextDirectly(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Link copied to clipboard!');
+    }
+
+    function copyField(fieldId) {
+      const input = document.getElementById(fieldId);
+      input.select();
+      document.execCommand('copy');
+      document.getElementById('send-status').textContent = 'Link copied! Ready to send.';
+      showToast('Link copied to clipboard!');
+    }
+
+    async function nativeShare() {
+      const url = document.getElementById('short-url').value || document.getElementById('generated-url').value;
+      if (!url) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Ray's Celebrations Digital Gift",
+            text: 'Tap to open your personalised digital gift!',
+            url
+          });
+          showToast('Shared successfully!');
+        } catch (err) {
+          if (err.name !== 'AbortError') copyField('short-url');
+        }
+      } else {
+        copyField('short-url');
+      }
+    }
+
+    function previewGeneratedGift() {
+      const url = document.getElementById('generated-url').value;
+      window.location.hash = url.split('#')[1];
+      checkRoute();
+    }
+
+    function launchFeaturedBirthdayDemo() {
+      const demoGift = {
+        occasion: 'Happy Birthday!',
+        recipient: 'Happy',
+        subtitle: 'Celebrating the most amazing woman in my life ✨',
+        password: 'HAPPY',
+        photos: [],
+        photoUrl: '',
+        sender: 'Forever yours,\nYour Boyfriend ❤️',
+        message: `Happy Birthday, my love! Today is all about celebrating the incredible, radiant, and unforgettable woman you are. True to your name, you bring pure happiness, warmth, and light into every single day of my life.
+
+From your gorgeous smile that brightens up my darkest moods to the kindness and strength you carry effortlessly, loving you is the easiest and best decision I have ever made. Every moment with you feels like a gift, and I am so grateful to walk beside you, laugh with you, and watch you shine.
+
+As you step into this new chapter, I pray that all your wildest dreams come true, that peace and success follow you everywhere you go, and that you always feel as cherished as you make me feel. Turn the music up, dance like nobody's watching, and enjoy every second of your day—you deserve the whole world and more.`
+      };
+      const encoded = encodeData(demoGift);
+      window.location.hash = `gift=${encoded}`;
+      checkRoute();
+      showToast('Demo Password: HAPPY');
+    }
+
+    function launchFeaturedAnniversaryDemo() {
+      const demoAnniv = {
+        occasion: 'Happy Anniversary!',
+        recipient: 'My Love',
+        subtitle: 'A little surprise for the love of your life 💕',
+        password: 'LOVE',
+        photos: [],
+        photoUrl: '',
+        sender: 'Forever & always yours ❤️',
+        message: `Happy Anniversary, sweetheart! Looking back at every laugh, late-night conversation, and quiet moment we have shared reminds me how blessed I am to call you mine.
+
+Under the same moonlight where our story began, my heart still skips a beat every time I see you. Thank you for turning ordinary moments into lifetime treasures. Here is to many more years of love, adventure, and moonlit memories together.`
+      };
+      const encoded = encodeData(demoAnniv);
+      window.location.hash = `gift=${encoded}`;
+      checkRoute();
+      showToast('Demo Password: LOVE');
+    }
+
+    // =========================================================================
+    // 5. RECIPIENT PASSWORD GATE, OCCASION OPENING CURTAIN, SLIDESHOW & PARTICLES
+    // =========================================================================
+    function checkRoute() {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#gift=')) {
+        try {
+          const encoded = hash.replace('#gift=', '');
+          currentGiftData = decodeData(encoded);
+          const effect = getEffectConfig(currentGiftData.occasion);
+
+          document.getElementById('studio-view').style.display = 'none';
+          document.getElementById('recipient-view').style.display = 'flex';
+          document.getElementById('lock-screen').style.display = 'block';
+          document.getElementById('unlocked-stage').style.display = 'none';
+          document.getElementById('opening-curtain').classList.remove('active');
+
+          document.getElementById('lock-recipient-name').textContent = `For ${currentGiftData.recipient}`;
+          document.getElementById('lock-emblem').textContent = effect.icon;
+          document.getElementById('lock-occasion').textContent = currentGiftData.occasion;
+          document.getElementById('lock-subtitle').textContent = currentGiftData.subtitle;
+          document.getElementById('unlock-input').value = '';
+          document.getElementById('unlock-error').textContent = '';
+        } catch (err) {
+          console.error('Invalid gift link', err);
+        }
+      }
+    }
+
+    function attemptUnlock() {
+      if (!currentGiftData) return;
+      const entered = document.getElementById('unlock-input').value.trim();
+
+      if (entered.toLowerCase() === currentGiftData.password.toLowerCase()) {
+        const effect = getEffectConfig(currentGiftData.occasion);
+
+        document.getElementById('lock-screen').style.display = 'none';
+
+        const curtain = document.getElementById('opening-curtain');
+        curtain.setAttribute('data-theme', effect.theme);
+        document.getElementById('curtain-icon').textContent = effect.icon;
+        document.getElementById('curtain-badge').textContent = effect.badge;
+        document.getElementById('curtain-headline').textContent = effect.headline(currentGiftData.recipient);
+        document.getElementById('curtain-subtext').textContent = effect.subtext;
+        document.getElementById('curtain-open-btn').textContent = effect.button;
+
+        prepareUnlockedStage(currentGiftData, effect);
+        curtain.classList.add('active');
+      } else {
+        document.getElementById('unlock-error').textContent = 'Incorrect password. Try again!';
+      }
+    }
+
+    function prepareUnlockedStage(data, effect) {
+      document.getElementById('reveal-title').textContent = `${data.occasion.replace(/!$/, '')}, ${data.recipient}!`;
+      document.getElementById('reveal-subtitle').textContent = data.subtitle;
+      document.getElementById('letter-heading').textContent = effect.letterHeading;
+      document.getElementById('reveal-message').textContent = data.message;
+      document.getElementById('reveal-sender').textContent = data.sender;
+      document.getElementById('song-title-display').textContent = data.customSongName || effect.songTitle;
+
+      const photos = (data.photos && data.photos.length)
+        ? data.photos
+        : (data.photoUrl ? [data.photoUrl] : []);
+
+      const wrapper = document.getElementById('slideshow-wrapper');
+      const slidesContainer = document.getElementById('slides-container');
+      const controlsContainer = document.getElementById('slide-controls');
+      clearInterval(slideInterval);
+
+      if (photos.length > 0) {
+        wrapper.style.display = 'block';
+        slidesContainer.innerHTML = photos.map((src, i) =>
+          `<img src="${src}" alt="${escapeHtml(data.recipient)} Memory ${i + 1}" class="slide ${i === 0 ? 'active' : ''}">`
+        ).join('');
+
+        if (photos.length > 1) {
+          controlsContainer.style.display = 'flex';
+          controlsContainer.innerHTML = photos.map((_, i) =>
+            `<div class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>`
+          ).join('');
+          currentSlide = 0;
+          slideInterval = setInterval(() => {
+            goToSlide((currentSlide + 1) % photos.length);
+          }, 4000);
+        } else {
+          controlsContainer.style.display = 'none';
+        }
+      } else {
+        wrapper.style.display = 'none';
+      }
+    }
+
+    function goToSlide(index) {
+      const slides = document.querySelectorAll('#slides-container .slide');
+      const dots = document.querySelectorAll('#slide-controls .dot');
+      if (!slides.length) return;
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      currentSlide = index;
+    }
+
+    async function unveilCelebration() {
+      if (!currentGiftData) return;
+      const effect = getEffectConfig(currentGiftData.occasion);
+
+      document.getElementById('opening-curtain').classList.remove('active');
+      document.getElementById('unlocked-stage').style.display = 'block';
+
+      await startCelebrationAudio(currentGiftData, effect);
+      launchOccasionParticles(effect.particleType, effect.colors);
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 95,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: effect.colors
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. CUSTOM DEVICE AUDIO & TAILORED WEB AUDIO MELODY ENGINE
+    // =========================================================================
+    async function startCelebrationAudio(data, effect) {
+      stopMusic();
+      const activeData = data || currentGiftData;
+      const activeEffect = effect || getEffectConfig(activeData ? activeData.occasion : 'Happy Birthday!');
+
+      if (activeData && activeData.audioId) {
+        const storedSong = await getAudioFromDB(activeData.audioId);
+        if (storedSong && storedSong.objectUrl) {
+          const customAudioEl = document.getElementById('custom-bg-audio');
+          customAudioEl.src = storedSong.objectUrl;
+          try {
+            await customAudioEl.play();
+            activeCustomAudioUrl = storedSong.objectUrl;
+            isPlayingMusic = true;
+            document.getElementById('song-title-display').textContent = activeData.customSongName || storedSong.name || 'Custom Celebration Song';
+            document.getElementById('play-pause-btn').textContent = '⏸';
+            document.getElementById('song-status-display').textContent = 'Now Playing Your Uploaded Song 🎶';
+            return;
+          } catch (_) {
+            activeCustomAudioUrl = null;
+          }
+        }
+      }
+
+      // Graceful fallback to built-in synthesized occasion melody
+      document.getElementById('song-title-display').textContent = activeEffect.songTitle;
+      startMusicBox(activeEffect);
+    }
+
+    function startMusicBox(effect) {
+      stopMusic();
+      const activeEffect = effect || getEffectConfig(currentGiftData ? currentGiftData.occasion : 'Happy Birthday!');
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        isPlayingMusic = true;
+        document.getElementById('play-pause-btn').textContent = '⏸';
+        document.getElementById('song-status-display').textContent = 'Now Playing for Your Special Day 🎶';
+
+        const notes = activeEffect.notes;
+        let step = 0;
+
+        const playNote = () => {
+          if (!isPlayingMusic || !audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = activeEffect.wave || 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.95);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.95);
+          step++;
+        };
+
+        playNote();
+        musicInterval = setInterval(playNote, activeEffect.tempo || 550);
+      } catch (_) {}
+    }
+
+    function stopMusic() {
+      isPlayingMusic = false;
+      clearInterval(musicInterval);
+      if (audioCtx) {
+        audioCtx.close().catch(() => {});
+        audioCtx = null;
+      }
+      const customAudioEl = document.getElementById('custom-bg-audio');
+      if (customAudioEl) {
+        customAudioEl.pause();
+      }
+      const btn = document.getElementById('play-pause-btn');
+      const status = document.getElementById('song-status-display');
+      if (btn) btn.textContent = '▶';
+      if (status) status.textContent = 'Music Paused';
+    }
+
+    function toggleMusic() {
+      const customAudioEl = document.getElementById('custom-bg-audio');
+      if (activeCustomAudioUrl && customAudioEl && customAudioEl.src) {
+        if (!customAudioEl.paused) {
+          customAudioEl.pause();
+          isPlayingMusic = false;
+          document.getElementById('play-pause-btn').textContent = '▶';
+          document.getElementById('song-status-display').textContent = 'Song Paused';
+        } else {
+          customAudioEl.play().then(() => {
+            isPlayingMusic = true;
+            document.getElementById('play-pause-btn').textContent = '⏸';
+            document.getElementById('song-status-display').textContent = 'Now Playing Your Uploaded Song 🎶';
+          }).catch(() => {});
+        }
+        return;
+      }
+
+      if (isPlayingMusic) stopMusic();
+      else startMusicBox();
+    }
+
+    // =========================================================================
+    // 7. FULL-SCREEN OCCASION PARTICLE ENGINE
+    // =========================================================================
+    const celebCanvas = document.getElementById('celebration-canvas');
+    const celebCtx = celebCanvas.getContext('2d');
+    let particleAnimId = null;
+    let activeParticles = [];
+    let currentParticleMode = 'confetti';
+
+    function resizeCelebCanvas() {
+      celebCanvas.width = window.innerWidth;
+      celebCanvas.height = window.innerHeight;
+    }
+    resizeCelebCanvas();
+    window.addEventListener('resize', resizeCelebCanvas);
+
+    function stopParticles() {
+      if (particleAnimId) cancelAnimationFrame(particleAnimId);
+      particleAnimId = null;
+      activeParticles = [];
+      celebCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+    }
+
+    function launchOccasionParticles(mode, colors) {
+      stopParticles();
+      currentParticleMode = mode;
+      const count = mode === 'fireworks' ? 140 : 110;
+
+      for (let i = 0; i < count; i++) {
+        activeParticles.push(createParticle(mode, colors, true));
+      }
+      animateOccasionParticles(colors);
+    }
+
+    function createParticle(mode, colors, initial) {
+      const w = celebCanvas.width;
+      const h = celebCanvas.height;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      if (mode === 'hearts') {
+        return {
+          x: Math.random() * w,
+          y: initial ? Math.random() * h : h + 20,
+          size: Math.random() * 12 + 8,
+          color,
+          speedY: -(Math.random() * 2.2 + 1.2),
+          driftX: (Math.random() - 0.5) * 1.4,
+          phase: Math.random() * Math.PI * 2
+        };
+      }
+      if (mode === 'petals') {
+        return {
+          x: Math.random() * w,
+          y: initial ? Math.random() * h - h : -20,
+          size: Math.random() * 10 + 7,
+          color,
+          speedY: Math.random() * 2.2 + 1.1,
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 3,
+          phase: Math.random() * Math.PI * 2
+        };
+      }
+      if (mode === 'sparkles') {
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: Math.random() * 6 + 3,
+          color,
+          alpha: Math.random(),
+          deltaAlpha: (Math.random() * 0.03 + 0.01) * (Math.random() < 0.5 ? 1 : -1)
+        };
+      }
+      if (mode === 'fireworks') {
+        const cx = (0.2 + Math.random() * 0.6) * w;
+        const cy = (0.15 + Math.random() * 0.45) * h;
+        const theta = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 4.5 + 1.5;
+        return {
+          x: cx,
+          y: cy,
+          vx: Math.cos(theta) * velocity,
+          vy: Math.sin(theta) * velocity,
+          size: Math.random() * 4 + 2,
+          color,
+          life: 1.0,
+          decay: Math.random() * 0.015 + 0.008
+        };
+      }
+      return {
+        x: Math.random() * w,
+        y: initial ? Math.random() * h - h : -15,
+        size: Math.random() * 9 + 5,
+        color,
+        speedY: Math.random() * 3 + 1.6,
+        angle: Math.random() * 360,
+        spin: Math.random() * 4 - 2
+      };
+    }
+
+    function drawHeartShape(ctx, x, y, size, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.3, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.3, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawStarShape(ctx, x, y, r, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = color;
+      ctx.translate(x, y);
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.lineTo(0, r * 2.2);
+        ctx.lineTo(r * 0.45, r * 0.45);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateOccasionParticles(colors) {
+      const w = celebCanvas.width;
+      const h = celebCanvas.height;
+      celebCtx.clearRect(0, 0, w, h);
+
+      activeParticles.forEach((p, idx) => {
+        if (currentParticleMode === 'hearts') {
+          p.y += p.speedY;
+          p.phase += 0.04;
+          p.x += Math.sin(p.phase) * 0.9 + p.driftX * 0.3;
+          if (p.y < -30) activeParticles[idx] = createParticle('hearts', colors, false);
+          drawHeartShape(celebCtx, p.x, p.y, p.size, p.color);
+        } else if (currentParticleMode === 'petals') {
+          p.y += p.speedY;
+          p.phase += 0.03;
+          p.x += Math.sin(p.phase) * 1.5;
+          p.angle += p.spin;
+          if (p.y > h + 25) activeParticles[idx] = createParticle('petals', colors, false);
+          celebCtx.save();
+          celebCtx.translate(p.x, p.y);
+          celebCtx.rotate((p.angle * Math.PI) / 180);
+          celebCtx.fillStyle = p.color;
+          celebCtx.beginPath();
+          celebCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          celebCtx.fill();
+          celebCtx.restore();
+        } else if (currentParticleMode === 'sparkles') {
+          p.alpha += p.deltaAlpha;
+          if (p.alpha >= 1 || p.alpha <= 0.05) p.deltaAlpha *= -1;
+          drawStarShape(celebCtx, p.x, p.y, p.size, p.color, p.alpha);
+        } else if (currentParticleMode === 'fireworks') {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            activeParticles[idx] = createParticle('fireworks', colors, false);
+          } else {
+            celebCtx.save();
+            celebCtx.globalAlpha = p.life;
+            celebCtx.fillStyle = p.color;
+            celebCtx.beginPath();
+            celebCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            celebCtx.fill();
+            celebCtx.restore();
+          }
+        } else {
+          p.y += p.speedY;
+          p.angle += p.spin || 2;
+          if (p.y > h + 15) activeParticles[idx] = createParticle(currentParticleMode, colors, false);
+          celebCtx.save();
+          celebCtx.translate(p.x, p.y);
+          celebCtx.rotate((p.angle * Math.PI) / 180);
+          celebCtx.fillStyle = p.color;
+          if (currentParticleMode === 'ribbons') {
+            celebCtx.fillRect(-p.size, -p.size / 4, p.size * 2, p.size / 2);
+          } else {
+            celebCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          }
+          celebCtx.restore();
+        }
+      });
+
+      particleAnimId = requestAnimationFrame(() => animateOccasionParticles(colors));
+    }
+
+    window.addEventListener('hashchange', checkRoute);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSavedBadge();
+      checkRoute();
+    });
+  </script>
+</body>
+</html>
